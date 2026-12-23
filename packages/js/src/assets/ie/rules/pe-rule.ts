@@ -4,8 +4,11 @@ import { AbstractStateRule } from '../abstract-state-rule.js';
  * Validates Pernambuco (PE) IE numbers.
  *
  * Two accepted formats:
- *  - 14 digits (current): single DV, Mod-11 rest < 2 → 0, weights [5,4,3,2,9,8,7,6,5,4,3,2,9]
- *  - 9 digits (legacy): two DVs, both "≥ 10 → 0", weights [8,7,6,5,4,3,2] and [9,8,7,6,5,4,3,2]
+ *  - 9 digits (eFisco): two DVs, both "≥ 10 → 0", weights [8,7,6,5,4,3,2] and [9,8,7,6,5,4,3,2]
+ *  - 14 digits (old CACEPE): single DV, 11 - (sum % 11) with a result above 9 dropping the
+ *    ten (10 → 0, 11 → 1), weights [5,4,3,2,1,9,8,7,6,5,4,3,2]
+ *
+ * Source: SINTEGRA, roteiro de crítica da IE de Pernambuco.
  */
 export class PeRule extends AbstractStateRule {
     execute(ie: string): boolean {
@@ -18,12 +21,11 @@ export class PeRule extends AbstractStateRule {
     }
 
     private validate14(d: string): boolean {
-        const rest =
-            this.sumProducts(
-                this.toIntArray(d.slice(0, 13)),
-                [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2, 9],
-            ) % 11;
-        const dv = rest < 2 ? 0 : 11 - rest;
+        const sum = this.sumProducts(
+            this.toIntArray(d.slice(0, 13)),
+            [5, 4, 3, 2, 1, 9, 8, 7, 6, 5, 4, 3, 2],
+        );
+        const dv = (11 - (sum % 11)) % 10;
         return Number(d[13]) === dv;
     }
 

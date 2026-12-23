@@ -81,7 +81,7 @@ use SafeAccess\Identum\Assets\IE\StateEnum;
 
 Identum::ie('343.173.196.450', StateEnum::SP)->isValid(); // true
 Identum::ie('P199163724045', StateEnum::SP)->isValid();   // true, rural producer
-Identum::ie('153189458', StateEnum::BA)->isValid();       // true, Mod-10 and Mod-11
+Identum::ie('100000306', StateEnum::BA)->isValid();       // true, Mod-10 and Mod-11
 Identum::ie('7908930932562', StateEnum::MG)->isValid();   // true
 Identum::ie('343173196450', 'sp')->isValid();             // true, UF abbreviation
 ```
@@ -91,7 +91,7 @@ import { StateEnum } from '@safeaccess/identum';
 
 Identum.ie('343173196450', StateEnum.SP).isValid(); // true
 Identum.ie('P199163724045', StateEnum.SP).isValid(); // true, rural producer
-Identum.ie('153189458', StateEnum.BA).isValid(); // true, Mod-10 and Mod-11
+Identum.ie('100000306', StateEnum.BA).isValid(); // true, Mod-10 and Mod-11
 Identum.ie('7908930932562', StateEnum.MG).isValid(); // true
 Identum.ie('343173196450', 'sp').isValid(); // true, UF abbreviation
 ```

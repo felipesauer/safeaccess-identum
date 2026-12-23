@@ -166,7 +166,7 @@ All validator classes share the same fluent interface after construction:
 ```php
 use SafeAccess\Identum\Assets\IE\StateEnum;
 
-Identum::ie('153189458', StateEnum::BA)->isValid();    // Bahia — Mod-10/11 dual
+Identum::ie('100000306', StateEnum::BA)->isValid();    // Bahia, Mod-10/11 dual
 Identum::ie('7908930932562', StateEnum::MG)->isValid(); // Minas Gerais
 Identum::ie('P199163724045', StateEnum::SP)->isValid(); // São Paulo rural (P prefix)
 Identum::ie('343173196450', 'sp')->isValid();            // UF abbreviation, any case

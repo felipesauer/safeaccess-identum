@@ -9,11 +9,16 @@ use SafeAccess\Identum\Assets\IE\AbstractStateRule;
 /**
  * Validates Bahia (BA) IE numbers.
  *
- * BA uses two different check-digit methods depending on d[1]:
- *  - d[1] ∈ {0,1,2,3,4,5,8} → Mod-10 digit-sum (Luhn-style)
- *  - d[1] ∈ {6,7,9}          → Mod-11 (result ≥ 10 → DV = 0)
+ * Accepts 8 or 9 digit formats, with two check digits. DV2 (the last digit) is computed
+ * first, over the body; DV1 (second to last) is then computed over body + DV2, with weights
+ * descending to 2.
  *
- * Accepts 8 or 9 digit formats. DV2 is computed first, then DV1.
+ * The digit that picks the module is the first one for an 8-digit IE and the second one
+ * for a 9-digit IE:
+ *  - 6, 7 or 9: Mod-11 (rest < 2 gives DV = 0)
+ *  - anything else: Mod-10 over the weighted sum (rest 0 gives DV = 0)
+ *
+ * Source: SINTEGRA, roteiro de crítica da IE da Bahia.
  */
 final class BaRule extends AbstractStateRule
 {
@@ -28,70 +33,46 @@ final class BaRule extends AbstractStateRule
 
         $bodyLen = $len - 2;
         $body = substr($digits, 0, $bodyLen);
-        $second = (int)$digits[1];
-        $useMod10 = in_array($second, [0, 1, 2, 3, 4, 5, 8], true);
+        $useMod11 = in_array((int) $digits[$len - 8], [6, 7, 9], true);
 
         // DV2
-        $w2 = $this->weightsDesc($bodyLen + 1, 2);
-        $dv2 = $useMod10
-            ? $this->dvMod10DigitSum($this->toIntArray($body), $w2) // phpcs:ignore
-            : $this->dvMod11Ge10Eq0($this->toIntArray($body), $w2); // phpcs:ignore
+        $dv2 = $this->dv($this->toIntArray($body), $this->weightsDesc($bodyLen + 1), $useMod11);
 
         // DV1 (with DV2 appended)
-        $w1 = $this->weightsDesc($bodyLen + 2, 2);
-        $dv1 = $useMod10
-            ? $this->dvMod10DigitSum($this->toIntArray($body . $dv2), $w1) // phpcs:ignore
-            : $this->dvMod11Ge10Eq0($this->toIntArray($body . $dv2), $w1); // phpcs:ignore
+        $dv1 = $this->dv($this->toIntArray($body . $dv2), $this->weightsDesc($bodyLen + 2), $useMod11);
 
         return (int) $digits[$bodyLen] === $dv1 && (int) $digits[$bodyLen + 1] === $dv2;
     }
 
     /**
-     * Returns descending weights from $from to $to (inclusive).
+     * Returns descending weights from $from down to 2 (inclusive).
      *
-     * @param int $from
-     * @param int $to
      * @return array<int,int>
      */
-    private function weightsDesc(int $from, int $to): array
+    private function weightsDesc(int $from): array
     {
         $w = [];
-        for ($i = $from; $i >= $to; $i--) {
+        for ($i = $from; $i >= 2; $i--) {
             $w[] = $i;
         }
         return $w;
     }
 
     /**
-     * Mod 11: dv = 11 - (sum % 11); if dv >= 10 => 0.
+     * Mod 11 (rest < 2 gives 0) or Mod 10 (rest 0 gives 0) over the weighted sum.
      *
      * @param array<int,int> $digits
      * @param array<int,int> $weights
-     * @return int
      */
-    private function dvMod11Ge10Eq0(array $digits, array $weights): int
+    private function dv(array $digits, array $weights, bool $useMod11): int
     {
-        $sum  = self::sumProducts($digits, $weights);
-        $rest = $sum % 11;
-        $dv   = 11 - $rest;
-        return ($dv >= 10) ? 0 : $dv;
-    }
+        $sum = self::sumProducts($digits, $weights);
 
-    /**
-     * Mod 10 with digit-sum on products (Luhn-like aggregation).
-     *
-     * @param array<int,int> $digits
-     * @param array<int,int> $weights
-     * @return int
-     */
-    private function dvMod10DigitSum(array $digits, array $weights): int
-    {
-        $sum = 0;
-        $n = min(count($digits), count($weights));
-        for ($i = 0; $i < $n; $i++) {
-            $prod = $digits[$i] * $weights[$i];
-            $sum += array_sum(array_map('intval', str_split((string)$prod)));
+        if ($useMod11) {
+            $rest = $sum % 11;
+            return ($rest < 2) ? 0 : 11 - $rest;
         }
+
         return (10 - ($sum % 10)) % 10;
     }
 }
