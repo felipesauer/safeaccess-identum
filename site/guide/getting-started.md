@@ -60,14 +60,14 @@ use SafeAccess\Identum\Identum;
 use SafeAccess\Identum\Assets\IE\StateEnum;
 
 Identum::ie('343.173.196.450', StateEnum::SP)->isValid(); // true
-Identum::ie('153189458', StateEnum::BA)->isValid();       // true
+Identum::ie('100000306', StateEnum::BA)->isValid();       // true
 ```
 
 ```ts [TypeScript]
 import { Identum, StateEnum } from '@safeaccess/identum';
 
 Identum.ie('343173196450', StateEnum.SP).isValid(); // true
-Identum.ie('153189458', StateEnum.BA).isValid(); // true
+Identum.ie('100000306', StateEnum.BA).isValid(); // true
 ```
 
 :::
