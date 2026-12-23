@@ -33,7 +33,7 @@
         "pestphp/pest": "^3.0",
         "phpstan/phpstan": "^2.0",
         "friendsofphp/php-cs-fixer": "^3.0",
-        "infection/infection": "^0.32.6"
+        "infection/infection": "^0.32.6 || ^0.35.0"
     },
     "autoload": {
         "psr-4": {
