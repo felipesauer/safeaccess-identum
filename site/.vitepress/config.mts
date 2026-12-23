@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitepress';
 
-const repo = 'https://github.com/felipesauer/safeaccess-identum';
+const repo = 'https://github.com/capibr/safeaccess-identum';
 
 export default defineConfig({
     title: 'Safe Access Identum',
@@ -10,7 +10,7 @@ export default defineConfig({
     base: '/safeaccess-identum/',
     lang: 'en-US',
     cleanUrls: true,
-    sitemap: { hostname: 'https://felipesauer.github.io/safeaccess-identum/' },
+    sitemap: { hostname: 'https://capibr.github.io/safeaccess-identum/' },
     lastUpdated: true,
     head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/safeaccess-identum/logo.svg' }]],
     vite: {

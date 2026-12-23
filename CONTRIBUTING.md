@@ -12,7 +12,7 @@ Contributions are welcome. This document describes how to set up, develop, and s
 ## Quick Start
 
 ```bash
-git clone https://github.com/felipesauer/safeaccess-identum.git
+git clone https://github.com/capibr/safeaccess-identum.git
 cd safeaccess-identum
 ```
 
@@ -73,7 +73,7 @@ PHP has the matching set, run from `packages/php`:
 
 ## Documentation site
 
-The site at <https://felipesauer.github.io/safeaccess-identum/> is built with
+The site at <https://capibr.github.io/safeaccess-identum/> is built with
 VitePress from `site/` and deployed by `.github/workflows/docs.yml` on every
 push to `main` that touches it. Run these from the repository root:
 

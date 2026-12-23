@@ -15,7 +15,7 @@ If you discover a security vulnerability, please report it responsibly using Git
 
 ### How to report
 
-1. Go to the [**Security** tab → **Report a vulnerability**](https://github.com/felipesauer/safeaccess-identum/security/advisories/new).
+1. Go to the [**Security** tab → **Report a vulnerability**](https://github.com/capibr/safeaccess-identum/security/advisories/new).
 2. Fill in the form with:
     - Clear description of the vulnerability
     - Steps to reproduce
