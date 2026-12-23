@@ -17,7 +17,7 @@ hero:
           link: /playground
         - theme: alt
           text: View on GitHub
-          link: https://github.com/felipesauer/safeaccess-identum
+          link: https://github.com/capibr/safeaccess-identum
 
 features:
     - title: 13 documents

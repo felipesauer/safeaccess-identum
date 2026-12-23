@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/felipesauer/safeaccess-identum/main/.github/assets/logo.svg" width="80" alt="safeaccess-identum logo">
+  <img src="https://raw.githubusercontent.com/capibr/safeaccess-identum/main/.github/assets/logo.svg" width="80" alt="safeaccess-identum logo">
 </p>
 
 <h1 align="center">Safe Access Identum — PHP</h1>
@@ -17,7 +17,7 @@ PHP library for validating Brazilian documents — CPF, CNPJ, CNH, CEP, CNS, PIS
 
 ---
 
-> **What's new in 0.3.0.** `ie()` and `generateIe()` accept the state as a UF abbreviation (`'SP'`, `'sp'`), `format()` prints card numbers the way they appear on the card (`3782 822463 10005` for Amex), and there are generators for test card numbers, PIX keys and certidão numbers: `generateCartao()`, `generatePix()` and `generateCertidao()`. Upgrading from 0.1.x? See [Migrating from 0.1.x](https://github.com/felipesauer/safeaccess-identum#migrating-from-01x). Full guide, API reference and playground: [felipesauer.github.io/safeaccess-identum](https://felipesauer.github.io/safeaccess-identum/).
+> **What's new in 0.3.0.** `ie()` and `generateIe()` accept the state as a UF abbreviation (`'SP'`, `'sp'`), `format()` prints card numbers the way they appear on the card (`3782 822463 10005` for Amex), and there are generators for test card numbers, PIX keys and certidão numbers: `generateCartao()`, `generatePix()` and `generateCertidao()`. Upgrading from 0.1.x? See [Migrating from 0.1.x](https://github.com/capibr/safeaccess-identum#migrating-from-01x). Full guide, API reference and playground: [capibr.github.io/safeaccess-identum](https://capibr.github.io/safeaccess-identum/).
 
 ## Features
 

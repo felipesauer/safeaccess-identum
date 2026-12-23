@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const siteDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = join(siteDir, '.vitepress', 'dist');
-const siteUrl = 'https://felipesauer.github.io/safeaccess-identum';
+const siteUrl = 'https://capibr.github.io/safeaccess-identum';
 
 // Pages in reading order, grouped as in the sidebar. The playground is
 // interactive only, so it is left out.
@@ -99,8 +99,8 @@ for (const [section, files] of sections) {
 index.push(
     '## Optional',
     '',
-    '- [Repository](https://github.com/felipesauer/safeaccess-identum): source, issues and changelog',
-    '- [Playground](https://felipesauer.github.io/safeaccess-identum/playground): try any document in the browser',
+    '- [Repository](https://github.com/capibr/safeaccess-identum): source, issues and changelog',
+    '- [Playground](https://capibr.github.io/safeaccess-identum/playground): try any document in the browser',
     '',
 );
 

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/felipesauer/safeaccess-identum/main/.github/assets/logo.svg" width="80" alt="safeaccess-identum logo">
+  <img src="https://raw.githubusercontent.com/capibr/safeaccess-identum/main/.github/assets/logo.svg" width="80" alt="safeaccess-identum logo">
 </p>
 
 <h1 align="center">Safe Access Identum</h1>
@@ -20,9 +20,9 @@
 </p>
 
 <p align="center">
-  <a href="https://felipesauer.github.io/safeaccess-identum/"><strong>Documentation</strong></a> ·
-  <a href="https://felipesauer.github.io/safeaccess-identum/playground">Playground</a> ·
-  <a href="https://felipesauer.github.io/safeaccess-identum/llms.txt">llms.txt</a>
+  <a href="https://capibr.github.io/safeaccess-identum/"><strong>Documentation</strong></a> ·
+  <a href="https://capibr.github.io/safeaccess-identum/playground">Playground</a> ·
+  <a href="https://capibr.github.io/safeaccess-identum/llms.txt">llms.txt</a>
 </p>
 
 ---
