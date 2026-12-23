@@ -9,7 +9,7 @@ PHP library for validating Brazilian documents — CPF, CNPJ, CNH, CEP, CNS, PIS
 <p align="center">
   <a href="https://packagist.org/packages/safeaccess/identum"><img src="https://img.shields.io/packagist/v/safeaccess/identum?label=packagist" alt="Packagist"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&amp;logoColor=white" alt="PHP 8.2+">
+  <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&amp;logoColor=white" alt="PHP 8.3+">
   <img src="https://img.shields.io/badge/PHPStan-level%209-0A6DAD" alt="PHPStan level 9">
   <img src="https://img.shields.io/badge/Tested%20with-Pest-FF5733" alt="Tested with Pest">
   <img src="https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/felipesauer/270e797ff861330a4ac508ab7e9ce2bd/raw/infection-msi.json" alt="Infection MSI">
@@ -31,7 +31,7 @@ PHP library for validating Brazilian documents — CPF, CNPJ, CNH, CEP, CNS, PIS
 - **Input sanitization by default** — `'529.982.247-25'` and `'52998224725'` both just work
 - **Allow list / deny list** — force-accept or force-reject specific values (allow list wins)
 - **100% line coverage** — tested with Pest 3 · Infection mutation testing (100% MSI)
-- **Zero production dependencies** — pure PHP 8.2+
+- **Zero production dependencies** — pure PHP 8.3+
 
 ## The problem
 
@@ -60,7 +60,7 @@ Identum::ie('343.173.196.450', StateEnum::SP)->isValid();     // true — all 27
 composer require safeaccess/identum
 ```
 
-**Requirements:** PHP 8.2+
+**Requirements:** PHP 8.3+
 
 ## Quick start
 

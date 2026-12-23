@@ -4,7 +4,7 @@ Safe Access Identum validates Brazilian document numbers offline, from the numbe
 
 | Package                                                                    | Language         | Requirements |
 | -------------------------------------------------------------------------- | ---------------- | ------------ |
-| [`safeaccess/identum`](https://packagist.org/packages/safeaccess/identum)  | PHP              | PHP 8.2+     |
+| [`safeaccess/identum`](https://packagist.org/packages/safeaccess/identum)  | PHP              | PHP 8.3+     |
 | [`@safeaccess/identum`](https://www.npmjs.com/package/@safeaccess/identum) | TypeScript (ESM) | Node.js 22+  |
 
 Neither package has production dependencies.

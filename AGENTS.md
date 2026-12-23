@@ -2,7 +2,7 @@
 
 safeaccess-identum validates Brazilian documents (CPF, CNPJ, CNH, CEP, CNS, PIS, IE, RENAVAM, plates, cards, PIX keys and others).
 It is an npm workspaces monorepo with two packages that expose the same API: `packages/js` (`@safeaccess/identum`, TypeScript,
-Node 22+) and `packages/php` (`safeaccess/identum`, PHP 8.2+). Each rule below names where the repository enforces it; "(no check)"
+Node 22+) and `packages/php` (`safeaccess/identum`, PHP 8.3+). Each rule below names where the repository enforces it; "(no check)"
 means nothing but review enforces it.
 
 ## Commands

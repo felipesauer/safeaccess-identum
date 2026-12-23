@@ -4,7 +4,7 @@ Contributions are welcome. This document describes how to set up, develop, and s
 
 ## Prerequisites
 
-- PHP 8.2+
+- PHP 8.3+
 - [Composer](https://getcomposer.org/)
 - Node.js 22+
 - npm 10+ (bundled with Node 22)
