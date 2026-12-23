@@ -6,7 +6,10 @@ namespace SafeAccess\Identum\Assets\IE\Rules;
 
 use SafeAccess\Identum\Assets\IE\AbstractStateRule;
 
-/** Validates Rio Grande do Sul (RS) IE numbers. 10 digits, single Mod-11 DV (rest < 2 → 0). */
+/**
+ * Validates Rio Grande do Sul (RS) IE numbers. 10 digits, single Mod-11 DV (rest < 2 → 0),
+ * weights [2,9,8,7,6,5,4,3,2]. Source: SINTEGRA, roteiro de crítica da IE do Rio Grande do Sul.
+ */
 final class RsRule extends AbstractStateRule
 {
     public function execute(string $ie): bool
@@ -16,7 +19,7 @@ final class RsRule extends AbstractStateRule
             return false;
         }
 
-        $dv = $this->dvMod11Lt2Eq0($this->toIntArray(substr($digits, 0, 9)), [3, 2, 9, 8, 7, 6, 5, 4, 3]);
+        $dv = $this->dvMod11Lt2Eq0($this->toIntArray(substr($digits, 0, 9)), [2, 9, 8, 7, 6, 5, 4, 3, 2]);
         return (int) $digits[9] === $dv;
     }
 

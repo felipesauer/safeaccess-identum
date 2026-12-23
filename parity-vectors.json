@@ -39,7 +39,21 @@
     "ie": [
         { "input": "343173196450", "state": "SP", "valid": true },
         { "input": "343.173.196.450", "state": "SP", "valid": true },
-        { "input": "153189458", "state": "BA", "valid": true },
+        { "input": "100000306", "state": "BA", "valid": true },
+        { "input": "123456-63", "state": "BA", "valid": true },
+        { "input": "612345-57", "state": "BA", "valid": true },
+        { "input": "1000003-06", "state": "BA", "valid": true },
+        { "input": "123456-64", "state": "BA", "valid": false, "reason": "bad_check_digit" },
+        { "input": "153189458", "state": "BA", "valid": false, "reason": "bad_check_digit" },
+        { "input": "224/3658792", "state": "RS", "valid": true },
+        { "input": "224/3658793", "state": "RS", "valid": false, "reason": "bad_check_digit" },
+        { "input": "18.1.001.0000004-9", "state": "PE", "valid": true },
+        {
+            "input": "18.1.001.0000004-8",
+            "state": "PE",
+            "valid": false,
+            "reason": "bad_check_digit"
+        },
         { "input": "7908930932562", "state": "MG", "valid": true },
         { "input": "000000000000", "state": "SP", "valid": false, "reason": "bad_check_digit" }
     ],
@@ -86,7 +100,7 @@
         { "input": "343173196450", "state": " Sp ", "uf": "SP" },
         { "input": "343173196450", "state": "35", "uf": "SP" },
         { "input": "343173196450", "state": 35, "uf": "SP" },
-        { "input": "153189458", "state": "ba", "uf": "BA" },
+        { "input": "100000306", "state": "ba", "uf": "BA" },
         { "input": "7908930932562", "state": "mg", "uf": "MG" },
         { "input": "7908930932562", "state": "031", "uf": "MG" },
         { "input": "343173196450", "state": "XX", "uf": null },

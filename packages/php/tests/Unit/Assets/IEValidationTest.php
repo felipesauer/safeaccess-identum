@@ -57,14 +57,58 @@ describe(IEValidation::class, function () {
     });
 
     it('should be able validate IE - BA', function () {
-        expect((new IEValidation('153189458', StateEnum::BA))->isValid())->toBeTrue();
+        expect((new IEValidation('100000306', StateEnum::BA))->isValid())->toBeTrue();
+        expect((new IEValidation('873570662', StateEnum::BA))->isValid())->toBeTrue();
+        expect((new IEValidation('10000063', StateEnum::BA))->isValid())->toBeTrue();
+        expect((new IEValidation('160000005', StateEnum::BA))->isValid())->toBeTrue();
+        expect((new IEValidation('190000066', StateEnum::BA))->isValid())->toBeTrue();
 
-        expect((new IEValidation('153189459', StateEnum::BA))->isValid())->toBeFalse();
-        expect((new IEValidation('15318945', StateEnum::BA))->isValid())->toBeFalse();
+        expect((new IEValidation('100000307', StateEnum::BA))->isValid())->toBeFalse();
+        expect((new IEValidation('10000030', StateEnum::BA))->isValid())->toBeFalse();
         expect((new IEValidation('000000000', StateEnum::BA))->isValid())->toBeFalse();
 
-        expect((new IEValidation('827282694', StateEnum::BA))->isValid())->toBeTrue();
-        expect((new IEValidation('873570662', StateEnum::BA))->isValid())->toBeTrue();
+        // Valid only under the old rules (digit sum of each product, second digit for 8 digits).
+        expect((new IEValidation('153189458', StateEnum::BA))->isValid())->toBeFalse();
+        expect((new IEValidation('827282694', StateEnum::BA))->isValid())->toBeFalse();
+    });
+
+    it('validates the SINTEGRA examples for BA (123456-63, 612345-57, 1000003-06)', function () {
+        expect((new IEValidation('123456-63', StateEnum::BA))->isValid())->toBeTrue();
+        expect((new IEValidation('612345-57', StateEnum::BA))->isValid())->toBeTrue();
+        expect((new IEValidation('1000003-06', StateEnum::BA))->isValid())->toBeTrue();
+    });
+
+    it('rejects a one-digit change to the SINTEGRA examples for BA', function () {
+        foreach (['12345663', '61234557', '100000306'] as $valid) {
+            for ($i = 0; $i < strlen($valid); $i++) {
+                $mutated = $valid;
+                $mutated[$i] = (string) (((int) $valid[$i] + 1) % 10);
+                expect((new IEValidation($mutated, StateEnum::BA))->isValid())->toBeFalse();
+            }
+        }
+    });
+
+    it('picks the BA module from the first digit of an 8-digit IE', function () {
+        // First digit 6: module 11, even though the second digit is 1.
+        expect((new IEValidation('61234557', StateEnum::BA))->isValid())->toBeTrue();
+        // First digit 1: module 10, even though the second digit is 6 or 7.
+        expect((new IEValidation('16000067', StateEnum::BA))->isValid())->toBeTrue();
+        expect((new IEValidation('17000011', StateEnum::BA))->isValid())->toBeTrue();
+    });
+
+    it('picks the BA module from the second digit of a 9-digit IE', function () {
+        // First digit 6, second digit 1: module 10.
+        expect((new IEValidation('610000085', StateEnum::BA))->isValid())->toBeTrue();
+    });
+
+    it('handles BA module 11 rest 0 and module 10 sum ending in 0', function () {
+        expect((new IEValidation('60000140', StateEnum::BA))->isValid())->toBeTrue();
+        expect((new IEValidation('10001080', StateEnum::BA))->isValid())->toBeTrue();
+    });
+
+    it('handles BA module 11 rest 2 (dv 9) in either check digit', function () {
+        expect((new IEValidation('70000429', StateEnum::BA))->isValid())->toBeTrue();
+        expect((new IEValidation('160001898', StateEnum::BA))->isValid())->toBeTrue();
     });
 
     it('should be able validate IE - CE', function () {
@@ -222,11 +266,33 @@ describe(IEValidation::class, function () {
     });
 
     it('should be able validate IE - RS', function () {
-        expect((new IEValidation('2556206567', StateEnum::RS))->isValid())->toBeTrue();
+        expect((new IEValidation('2243658792', StateEnum::RS))->isValid())->toBeTrue();
 
-        expect((new IEValidation('2556206568', StateEnum::RS))->isValid())->toBeFalse();
-        expect((new IEValidation('255620656', StateEnum::RS))->isValid())->toBeFalse();
+        expect((new IEValidation('2243658793', StateEnum::RS))->isValid())->toBeFalse();
+        expect((new IEValidation('224365879', StateEnum::RS))->isValid())->toBeFalse();
+        expect((new IEValidation('22436587920', StateEnum::RS))->isValid())->toBeFalse();
         expect((new IEValidation('0000000000', StateEnum::RS))->isValid())->toBeFalse();
+
+        // Valid only under the old weights.
+        expect((new IEValidation('2556206567', StateEnum::RS))->isValid())->toBeFalse();
+
+        // Rest 0 and 1 give 0; rest 2 gives 9.
+        expect((new IEValidation('0000000140', StateEnum::RS))->isValid())->toBeTrue();
+        expect((new IEValidation('0000000060', StateEnum::RS))->isValid())->toBeTrue();
+        expect((new IEValidation('0000000019', StateEnum::RS))->isValid())->toBeTrue();
+    });
+
+    it('validates the SINTEGRA example for RS (224/3658792)', function () {
+        expect((new IEValidation('224/3658792', StateEnum::RS))->isValid())->toBeTrue();
+    });
+
+    it('rejects a one-digit change to the SINTEGRA example for RS', function () {
+        $valid = '2243658792';
+        for ($i = 0; $i < strlen($valid); $i++) {
+            $mutated = $valid;
+            $mutated[$i] = (string) (((int) $valid[$i] + 1) % 10);
+            expect((new IEValidation($mutated, StateEnum::RS))->isValid())->toBeFalse();
+        }
     });
 
     it('should be able validate IE - SC', function () {
@@ -275,17 +341,38 @@ describe(IEValidation::class, function () {
     });
 
     it('should be able validate IE - PE (14 atual e 9 legado com 2 DVs)', function () {
-        expect((new IEValidation('16622857667318', StateEnum::PE))->isValid())->toBeTrue();
+        expect((new IEValidation('18100100000049', StateEnum::PE))->isValid())->toBeTrue();
+        expect((new IEValidation('81771222257676', StateEnum::PE))->isValid())->toBeTrue();
         expect((new IEValidation('055976506', StateEnum::PE))->isValid())->toBeTrue();
         expect((new IEValidation('000000604', StateEnum::PE))->isValid())->toBeTrue();
 
-        expect((new IEValidation('16622857667319', StateEnum::PE))->isValid())->toBeFalse();
+        expect((new IEValidation('18100100000040', StateEnum::PE))->isValid())->toBeFalse();
         expect((new IEValidation('055976507', StateEnum::PE))->isValid())->toBeFalse();
         expect((new IEValidation('05597650', StateEnum::PE))->isValid())->toBeFalse();
         expect((new IEValidation('11111111111111', StateEnum::PE))->isValid())->toBeFalse();
-        expect((new IEValidation('16622857667310', StateEnum::PE))->isValid())->toBeFalse();
-        expect((new IEValidation('32753541965640', StateEnum::PE))->isValid())->toBeTrue();
         expect((new IEValidation('055976516', StateEnum::PE))->isValid())->toBeFalse();
+
+        // Valid only under the old 14-digit weights.
+        expect((new IEValidation('16622857667318', StateEnum::PE))->isValid())->toBeFalse();
+        expect((new IEValidation('32753541965640', StateEnum::PE))->isValid())->toBeFalse();
+
+        // 14 digits: rest 0 gives 1, rest 1 gives 0, rest 2 gives 9.
+        expect((new IEValidation('00000000000141', StateEnum::PE))->isValid())->toBeTrue();
+        expect((new IEValidation('00000000000060', StateEnum::PE))->isValid())->toBeTrue();
+        expect((new IEValidation('00000000000019', StateEnum::PE))->isValid())->toBeTrue();
+    });
+
+    it('validates the SINTEGRA 14-digit example for PE (18.1.001.0000004-9)', function () {
+        expect((new IEValidation('18.1.001.0000004-9', StateEnum::PE))->isValid())->toBeTrue();
+    });
+
+    it('rejects a one-digit change to the SINTEGRA 14-digit example for PE', function () {
+        $valid = '18100100000049';
+        for ($i = 0; $i < strlen($valid); $i++) {
+            $mutated = $valid;
+            $mutated[$i] = (string) (((int) $valid[$i] + 1) % 10);
+            expect((new IEValidation($mutated, StateEnum::PE))->isValid())->toBeFalse();
+        }
     });
 
     it('should throw for unknown state (no mapped rule)', function () {

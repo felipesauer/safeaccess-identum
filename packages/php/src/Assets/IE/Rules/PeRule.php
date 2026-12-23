@@ -10,8 +10,11 @@ use SafeAccess\Identum\Assets\IE\AbstractStateRule;
  * Validates Pernambuco (PE) IE numbers.
  *
  * Two accepted formats:
- *  - 14 digits (current): single DV, Mod-11 rest < 2 → 0, weights [5,4,3,2,9,8,7,6,5,4,3,2,9]
- *  - 9 digits (legacy): two DVs, both " ≥ 10 → 0", weights [8,7,6,5,4,3,2] and [9,8,7,6,5,4,3,2]
+ *  - 9 digits (eFisco): two DVs, both "≥ 10 → 0", weights [8,7,6,5,4,3,2] and [9,8,7,6,5,4,3,2]
+ *  - 14 digits (old CACEPE): single DV, 11 - (sum % 11) with a result above 9 dropping the
+ *    ten (10 → 0, 11 → 1), weights [5,4,3,2,1,9,8,7,6,5,4,3,2]
+ *
+ * Source: SINTEGRA, roteiro de crítica da IE de Pernambuco.
  */
 final class PeRule extends AbstractStateRule
 {
@@ -40,10 +43,11 @@ final class PeRule extends AbstractStateRule
     {
         $base13 = substr($digits, 0, 13);
 
-        $dvCalc = $this->dvMod11Lt2Eq0(
+        $sum = $this->sumProducts(
             $this->toIntArray($base13),
-            [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2, 9]
+            [5, 4, 3, 2, 1, 9, 8, 7, 6, 5, 4, 3, 2]
         );
+        $dvCalc = (11 - ($sum % 11)) % 10;
 
         return (int) $digits[13] === $dvCalc;
     }
@@ -69,18 +73,6 @@ final class PeRule extends AbstractStateRule
         );
 
         return (int) $digits[8] === $d2Calc;
-    }
-
-    /**
-     * @param array<int,int> $digits
-     * @param array<int,int> $weights
-     */
-    private function dvMod11Lt2Eq0(array $digits, array $weights): int
-    {
-        $sum = $this->sumProducts($digits, $weights);
-        $rest = $sum % 11;
-
-        return ($rest < 2) ? 0 : 11 - $rest;
     }
 
     /**
