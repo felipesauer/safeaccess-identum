@@ -95,14 +95,49 @@ describe(IEValidation.name, () => {
 
     describe('BA', () => {
         it('validates', () => {
-            expect(new IEValidation('153189458', StateEnum.BA).isValid()).toBe(true);
-            expect(new IEValidation('827282694', StateEnum.BA).isValid()).toBe(true);
+            expect(new IEValidation('100000306', StateEnum.BA).isValid()).toBe(true);
             expect(new IEValidation('873570662', StateEnum.BA).isValid()).toBe(true);
         });
+        it('validates the SINTEGRA examples (123456-63, 612345-57, 1000003-06)', () => {
+            expect(new IEValidation('123456-63', StateEnum.BA).isValid()).toBe(true);
+            expect(new IEValidation('612345-57', StateEnum.BA).isValid()).toBe(true);
+            expect(new IEValidation('1000003-06', StateEnum.BA).isValid()).toBe(true);
+        });
+        it('rejects a one-digit change to the SINTEGRA examples', () => {
+            for (const valid of ['12345663', '61234557', '100000306']) {
+                for (let i = 0; i < valid.length; i++) {
+                    const changed = String((Number(valid[i]) + 1) % 10);
+                    const mutated = valid.slice(0, i) + changed + valid.slice(i + 1);
+                    expect(new IEValidation(mutated, StateEnum.BA).isValid()).toBe(false);
+                }
+            }
+        });
         it('rejects', () => {
-            expect(new IEValidation('153189459', StateEnum.BA).isValid()).toBe(false);
-            expect(new IEValidation('15318945', StateEnum.BA).isValid()).toBe(false);
+            expect(new IEValidation('100000307', StateEnum.BA).isValid()).toBe(false);
+            expect(new IEValidation('10000030', StateEnum.BA).isValid()).toBe(false);
             expect(new IEValidation('000000000', StateEnum.BA).isValid()).toBe(false);
+            // Valid only under the old rules (digit sum of each product, second digit for 8 digits).
+            expect(new IEValidation('153189458', StateEnum.BA).isValid()).toBe(false);
+            expect(new IEValidation('827282694', StateEnum.BA).isValid()).toBe(false);
+        });
+        it('picks the module from the first digit of an 8-digit IE', () => {
+            // First digit 6: module 11, even though the second digit is 1.
+            expect(new IEValidation('61234557', StateEnum.BA).isValid()).toBe(true);
+            // First digit 1: module 10, even though the second digit is 6 or 7.
+            expect(new IEValidation('16000067', StateEnum.BA).isValid()).toBe(true);
+            expect(new IEValidation('17000011', StateEnum.BA).isValid()).toBe(true);
+        });
+        it('picks the module from the second digit of a 9-digit IE', () => {
+            // First digit 6, second digit 1: module 10.
+            expect(new IEValidation('610000085', StateEnum.BA).isValid()).toBe(true);
+        });
+        it('handles module 11 rest 0 and module 10 sum ending in 0', () => {
+            expect(new IEValidation('60000140', StateEnum.BA).isValid()).toBe(true);
+            expect(new IEValidation('10001080', StateEnum.BA).isValid()).toBe(true);
+        });
+        it('handles module 11 rest 2 (dv 9) in either check digit', () => {
+            expect(new IEValidation('70000429', StateEnum.BA).isValid()).toBe(true);
+            expect(new IEValidation('160001898', StateEnum.BA).isValid()).toBe(true);
         });
         it('validates 8-digit BA and diverse mod-paths', () => {
             expect(new IEValidation('10000063', StateEnum.BA).isValid()).toBe(true);
@@ -306,25 +341,38 @@ describe(IEValidation.name, () => {
 
     describe('PE', () => {
         it('validates', () => {
-            expect(new IEValidation('16622857667318', StateEnum.PE).isValid()).toBe(true);
+            expect(new IEValidation('18100100000049', StateEnum.PE).isValid()).toBe(true);
+            expect(new IEValidation('81771222257676', StateEnum.PE).isValid()).toBe(true);
             expect(new IEValidation('055976506', StateEnum.PE).isValid()).toBe(true);
             expect(new IEValidation('000000604', StateEnum.PE).isValid()).toBe(true);
-            expect(new IEValidation('32753541965640', StateEnum.PE).isValid()).toBe(true);
+        });
+        it('validates the SINTEGRA 14-digit example (18.1.001.0000004-9)', () => {
+            expect(new IEValidation('18.1.001.0000004-9', StateEnum.PE).isValid()).toBe(true);
+        });
+        it('rejects a one-digit change to the SINTEGRA 14-digit example', () => {
+            const valid = '18100100000049';
+            for (let i = 0; i < valid.length; i++) {
+                const changed = String((Number(valid[i]) + 1) % 10);
+                const mutated = valid.slice(0, i) + changed + valid.slice(i + 1);
+                expect(new IEValidation(mutated, StateEnum.PE).isValid()).toBe(false);
+            }
         });
         it('rejects', () => {
-            expect(new IEValidation('16622857667319', StateEnum.PE).isValid()).toBe(false);
+            expect(new IEValidation('18100100000040', StateEnum.PE).isValid()).toBe(false);
             expect(new IEValidation('055976507', StateEnum.PE).isValid()).toBe(false);
             expect(new IEValidation('05597650', StateEnum.PE).isValid()).toBe(false);
             expect(new IEValidation('11111111111111', StateEnum.PE).isValid()).toBe(false);
-            expect(new IEValidation('16622857667310', StateEnum.PE).isValid()).toBe(false);
             expect(new IEValidation('055976516', StateEnum.PE).isValid()).toBe(false);
+            // Valid only under the old 14-digit weights.
+            expect(new IEValidation('16622857667318', StateEnum.PE).isValid()).toBe(false);
+            expect(new IEValidation('32753541965640', StateEnum.PE).isValid()).toBe(false);
         });
-        it('handles 14-digit rest edge cases (rest==0 and rest==1)', () => {
-            expect(new IEValidation('00000000016000', StateEnum.PE).isValid()).toBe(true);
-            expect(new IEValidation('00000000004000', StateEnum.PE).isValid()).toBe(true);
+        it('handles 14-digit rest edge cases (rest 0 gives 1, rest 1 gives 0)', () => {
+            expect(new IEValidation('00000000000141', StateEnum.PE).isValid()).toBe(true);
+            expect(new IEValidation('00000000000060', StateEnum.PE).isValid()).toBe(true);
         });
-        it('handles 14-digit rest == 2 edge case (dv forced to 9)', () => {
-            expect(new IEValidation('00000000000109', StateEnum.PE).isValid()).toBe(true);
+        it('handles 14-digit rest == 2 edge case (dv 9)', () => {
+            expect(new IEValidation('00000000000019', StateEnum.PE).isValid()).toBe(true);
         });
         it('validates 9-digit PE with d1 != 0 (kills weight array mutation)', () => {
             expect(new IEValidation('000000191', StateEnum.PE).isValid()).toBe(true);
@@ -460,19 +508,32 @@ describe(IEValidation.name, () => {
 
     describe('RS', () => {
         it('validates', () => {
-            expect(new IEValidation('2556206567', StateEnum.RS).isValid()).toBe(true);
+            expect(new IEValidation('2243658792', StateEnum.RS).isValid()).toBe(true);
+        });
+        it('validates the SINTEGRA example (224/3658792)', () => {
+            expect(new IEValidation('224/3658792', StateEnum.RS).isValid()).toBe(true);
+        });
+        it('rejects a one-digit change to the SINTEGRA example', () => {
+            const valid = '2243658792';
+            for (let i = 0; i < valid.length; i++) {
+                const changed = String((Number(valid[i]) + 1) % 10);
+                const mutated = valid.slice(0, i) + changed + valid.slice(i + 1);
+                expect(new IEValidation(mutated, StateEnum.RS).isValid()).toBe(false);
+            }
         });
         it('rejects', () => {
-            expect(new IEValidation('2556206568', StateEnum.RS).isValid()).toBe(false);
-            expect(new IEValidation('255620656', StateEnum.RS).isValid()).toBe(false);
+            expect(new IEValidation('2243658793', StateEnum.RS).isValid()).toBe(false);
+            expect(new IEValidation('224365879', StateEnum.RS).isValid()).toBe(false);
             expect(new IEValidation('0000000000', StateEnum.RS).isValid()).toBe(false);
+            // Valid only under the old weights.
+            expect(new IEValidation('2556206567', StateEnum.RS).isValid()).toBe(false);
         });
         it('handles rest edge cases (rest==0 and rest==1)', () => {
-            expect(new IEValidation('0000000160', StateEnum.RS).isValid()).toBe(true);
-            expect(new IEValidation('0000000040', StateEnum.RS).isValid()).toBe(true);
+            expect(new IEValidation('0000000140', StateEnum.RS).isValid()).toBe(true);
+            expect(new IEValidation('0000000060', StateEnum.RS).isValid()).toBe(true);
         });
         it('handles rest == 2 edge case (dv forced to 9)', () => {
-            expect(new IEValidation('0000000089', StateEnum.RS).isValid()).toBe(true);
+            expect(new IEValidation('0000000019', StateEnum.RS).isValid()).toBe(true);
         });
     });
 
@@ -621,7 +682,7 @@ describe(IEValidation.name, () => {
             expect(new IEValidation('0408370430', StateEnum.RR).isValid()).toBe(false);
         });
         it('rejects RS with extra digit', () => {
-            expect(new IEValidation('25562065670', StateEnum.RS).isValid()).toBe(false);
+            expect(new IEValidation('22436587920', StateEnum.RS).isValid()).toBe(false);
         });
         it('rejects SC with extra digit', () => {
             expect(new IEValidation('1442609130', StateEnum.SC).isValid()).toBe(false);
