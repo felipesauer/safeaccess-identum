@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.0](https://github.com/capibr/safeaccess-identum/compare/v0.3.1...v0.4.0) (2026-12-26)
+
+
+### Features
+
+* **php:** require PHP 8.3 or newer ([#141](https://github.com/capibr/safeaccess-identum/issues/141)) ([197718d](https://github.com/capibr/safeaccess-identum/commit/197718d68e1446eb9a937a0a2cc51d1f56e02f6a))
+
+
+### Bug Fixes
+
+* follow SINTEGRA for the BA, RS and 14-digit PE inscriptions ([#145](https://github.com/capibr/safeaccess-identum/issues/145)) ([2b5cd2d](https://github.com/capibr/safeaccess-identum/commit/2b5cd2d2273566556a1a49543b2490c7ccbce6ec))
+
 ## [0.3.1](https://github.com/felipesauer/safeaccess-identum/compare/v0.3.0...v0.3.1) (2026-12-16)
 
 
