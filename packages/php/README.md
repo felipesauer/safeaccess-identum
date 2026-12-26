@@ -4,6 +4,14 @@
 
 <h1 align="center">Safe Access Identum — PHP</h1>
 
+> [!WARNING]
+> **Projeto aposentado.** A safeaccess-identum não recebe mais atualizações e o repositório vai ser
+> arquivado. Os mesmos documentos, e muitos outros, agora estão na **Capibr**, em TypeScript, PHP,
+> Python e Java: <https://capibr.github.io>.
+>
+> **Retired project.** safeaccess-identum is no longer maintained and this repository will be
+> archived. Its successor is **Capibr**: <https://capibr.github.io>.
+
 PHP library for validating Brazilian documents — CPF, CNPJ, CNH, CEP, CNS, PIS, IE (all 27 states), RENAVAM, Mercosul Plate, Voter Title, Payment Card, PIX key, and Certificate. Input sanitization by default. Zero production dependencies.
 
 <p align="center">
