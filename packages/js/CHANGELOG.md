@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.2](https://github.com/capibr/safeaccess-identum/compare/js-v0.3.1...js-v0.3.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* follow SINTEGRA for the BA, RS and 14-digit PE inscriptions ([#145](https://github.com/capibr/safeaccess-identum/issues/145)) ([2b5cd2d](https://github.com/capibr/safeaccess-identum/commit/2b5cd2d2273566556a1a49543b2490c7ccbce6ec))
+
 ## [0.3.1](https://github.com/felipesauer/safeaccess-identum/compare/js-v0.3.0...js-v0.3.1) (2026-12-16)
 
 
